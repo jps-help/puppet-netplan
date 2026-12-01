@@ -45,7 +45,7 @@ define netplan::config (
   String $header = '# This file is managed by Puppet. DO NOT EDIT.',
   Hash $settings = {},
 ) {
-  $netplan_yaml = to_yaml({ network => $settings })
+  $netplan_yaml = stdlib::to_yaml({ network => $settings })
   file { $file:
     ensure  => $ensure,
     mode    => $file_mode,
